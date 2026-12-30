@@ -1,0 +1,63 @@
+name: live-research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/live-research.yml'
+      - 'memflux/live_probe.py'
+      - 'memflux/backend.py'
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download official CPU server and pinned tiny pretrained model
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/memflux-engine"
+          curl -fsSL --retry 2 https://api.github.com/repos/ggml-org/llama.cpp/releases/latest > "$RUNNER_TEMP/release.json"
+          python - "$RUNNER_TEMP" <<'PY'
+          import json,sys
+          from pathlib import Path
+          d=Path(sys.argv[1]); r=json.loads((d/'release.json').read_text())
+          assets=[a for a in r['assets'] if a['name'].endswith(('.tar.gz','.zip')) and ('ubuntu-x64' in a['name'] or 'linux-x64' in a['name']) and not any(x in a['name'].lower() for x in ('cuda','vulkan','sycl','rocm','hip','opencl','rpc'))]
+          if not assets: raise RuntimeError('official CPU asset not found: '+str([a['name'] for a in r['assets']]))
+          a=assets[0]
+          (d/'release-tag').write_text(r['tag_name'])
+          (d/'asset-url').write_text(a['browser_download_url'])
+          (d/'asset-name').write_text(a['name'])
+          (d/'asset-digest').write_text(a.get('digest') or '')
+          PY
+          asset="$RUNNER_TEMP/$(cat "$RUNNER_TEMP/asset-name")"
+          curl -fsSL --retry 2 "$(cat "$RUNNER_TEMP/asset-url")" -o "$asset"
+          digest="$(cat "$RUNNER_TEMP/asset-digest")"
+          if [[ "$digest" == sha256:* ]]; then echo "${digest#sha256:}  $asset" | sha256sum -c -; fi
+          if [[ "$asset" == *.zip ]]; then unzip -q "$asset" -d "$RUNNER_TEMP/memflux-engine"; else tar -xzf "$asset" -C "$RUNNER_TEMP/memflux-engine"; fi
+          server="$(find "$RUNNER_TEMP/memflux-engine" -type f -name llama-server | head -1)"
+          test -n "$server"
+          chmod +x "$server"
+          echo "MEMFLUX_SERVER=$server" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$server")" >> "$GITHUB_ENV"
+          echo "MEMFLUX_RELEASE=$(cat "$RUNNER_TEMP/release-tag")" >> "$GITHUB_ENV"
+          url="https://huggingface.co/ggml-org/tiny-llamas/resolve/def3e2dd70df35ecbf6403ea347de4c5977220c1/stories15M-q8_0.gguf"
+          curl -fsSL --retry 2 "$url" -o "$RUNNER_TEMP/stories15M.gguf"
+          echo "MEMFLUX_MODEL=$RUNNER_TEMP/stories15M.gguf" >> "$GITHUB_ENV"
+          echo "MEMFLUX_MODEL_SOURCE=$url" >> "$GITHUB_ENV"
+          sha256sum "$RUNNER_TEMP/stories15M.gguf" "$server"
+      - name: Run real inference and paired compiler experiment
+        run: |
+          python -m memflux.live_probe --server "$MEMFLUX_SERVER" --model "$MEMFLUX_MODEL" --release "$MEMFLUX_RELEASE" --model-source "$MEMFLUX_MODEL_SOURCE" --out live-results --repeats 2 --cycles 3
+      - name: Preserve reproducibility artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: memflux-live-cpu
+          path: live-results/
+          retention-days: 30

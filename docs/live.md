@@ -20,3 +20,16 @@ python -m memflux bench --backend llama --snapshot-dir "$HOME/memflux-cache" \
 ```
 
 Before larger runs, inspect server logs for actual slot assignment and cached token counts. Verify restore against uncached replay across prompts and context modifications. The controller currently serializes calls and cannot provide concurrent generation. Its live metrics include TTFT from streaming plus synchronous checkpoint actions and queueing. The benchmark samples Linux I/O PSI; it does not start a real build during inference. Native baseline, measured build interference, actual hardware counters, external end-to-end test, and statistical inference remain release gates. Do not compare pilot model milliseconds to real milliseconds.
+
+## Automated real CPU evaluation (v0.3 research work)
+
+The live-research GitHub Actions workflow downloads an official Linux x64 llama.cpp release and a pinned TinyStories GGUF (pretrained, tiny model). It records model and executable digests and runs isolated native, replay, always-save, adaptive and pressure-blind sessions with two slots. The tiny model is suitable for integration validation, not representative of larger production LLMs. The workflow captures streamed first-token latency, checkpoint bytes, server RSS/PSS and process I/O counters, compiler wall time, verification of greedy checkpoint continuation, and raw events. The native policy delegates slot selection to the server; controller variants request explicit slots and disable the optional RAM cache if supported.
+
+Run locally using an existing dedicated CPU binary and a model with context at least 256 per slot:
+
+```bash
+python -m memflux.live_probe --server /path/to/llama-server --model /path/to/stories15M.gguf \
+  --release RELEASE --model-source MODEL_URL --out private-runs/live-test --repeats 2 --cycles 3
+```
+
+The first automated run is exploratory. It does not certify memory reduction or generality. Compare paired observations, validate correctness, and inspect manifest before making claims. Physical SSD wear and VRAM are not measured. The hosted CPU runner is not a consumer laptop.
