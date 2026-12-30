@@ -6,6 +6,7 @@ correctness checks. Model weights and server binary are supplied by operator.
 """
 import argparse
 import contextlib
+from collections import defaultdict
 import hashlib
 import json
 import math
@@ -104,6 +105,34 @@ def prompt_for(k, repetitions=4):
     }
     return topics[k] * repetitions + "Then"
 
+def trace_requests(trace, cycles, repetitions):
+    """Return a deterministic held-out workload, including one-use sessions and
+    mixed prefix sizes. The same request sequence is used for every policy."""
+    if trace == "legacy":
+        return [(key, prompt_for(key, repetitions)) for key in "ABCADB"*cycles]
+    if trace != "mixed":
+        raise ValueError("unknown trace")
+    result = []
+    for cycle in range(cycles):
+        sequence = ("A", "B", "A", "C", "D", "A", "B", "E", "A", "C", "F", "B")
+        for key in sequence:
+            # Cold sessions E,F never recur, unlike A,B and C.
+            identity = f"{key}-{cycle}" if key in "EF" else key
+            topic = {"E":"C","F":"D"}.get(key,key)
+            length = max(1, repetitions * {"A":2,"B":1,"C":1,"D":1,"E":1,"F":1}[key])
+            prompt = prompt_for(topic,length)
+            if key in "EF":
+                prompt = f"New task {identity}. " + prompt
+            result.append((identity,prompt))
+    return result
+
+def output_consistency(rows):
+    groups=defaultdict(set)
+    for row in rows:
+        groups[row["prompt_sha256"]].add(row["output_sha256"])
+    return {"unique_prompts":len(groups), "mismatch_count":sum(len(v)>1 for v in groups.values()),
+            "mismatched_prompt_sha256":[k for k,v in sorted(groups.items()) if len(v)>1]}
+
 def build_fixture(path):
     path.write_text("\n".join(f"int f{i}(int x) {{ return (x ^ {i}) * 17 + x / 3; }}" for i in range(3500)))
 
@@ -134,6 +163,12 @@ def verify_backend(backend, root, repetitions):
     return {"checkpoint_bytes":size, "same_prompt_match":baseline==restored,
             "extended_prompt_match":extended==restored_extended}
 
+def sustained_build(source, output, rows, stop):
+    while not stop.is_set():
+        build_job(source,output,rows)
+        if rows[-1]["returncode"]:
+            return
+
 def percentile(values,p):
     return sorted(values)[max(0, math.ceil(len(values)*p)-1)] if values else None
 
@@ -145,7 +180,7 @@ def aggregate(rows):
             if not selected: continue
             resumed=[r["ttft_ms"] for r in selected if r["resumed"]]
             out={"scenario":scenario,"policy":policy,"requests":len(selected),
-                 "resumed":len(resumed),"p50_resume_ms":statistics.median(resumed),
+                 "resumed":len(resumed),"p50_resume_ms":statistics.median(resumed) if resumed else None,
                  "p95_resume_ms":percentile(resumed,.95),"writes_bytes":sum(r["logical_write_bytes"] for r in selected),
                  "restores":sum(r["action"]=="restore" for r in selected),
                  "max_sampled_rss_kib":max((r.get("memory",{}).get("VmRSS_kib",0) for r in selected),default=0)}
@@ -157,12 +192,22 @@ def run(args):
     out.mkdir(parents=True,exist_ok=False)
     binary=str(Path(args.server).resolve())
     model=str(Path(args.model).resolve())
+    trace=trace_requests(args.trace,args.cycles,args.prompt_repetitions)
+    selected_policies=tuple(args.policies.split(","))
+    if len(set(selected_policies))!=len(selected_policies) or not set(selected_policies)<=set(POLICIES):
+        raise ValueError("invalid or duplicate policy")
+    if "always" not in selected_policies:
+        raise ValueError("always policy required for restoration verification")
     manifest={"model_sha256":file_digest(Path(model)), "model_source":args.model_source,
               "server_sha256":file_digest(Path(binary)), "server_release":args.release,
               "platform":platform.platform(), "cpu_count":os.cpu_count(), "threads":args.threads,
               "cpu_only":True,"repeats":args.repeats,"cycles":args.cycles,
               "context_total":args.context,"slots":2,"prompt_repetitions":args.prompt_repetitions,
-              "measurement":"actual pretrained inference; cloud CPU; warm filesystem; RSS sampled after requests"}
+              "measurement":"actual pretrained inference; CPU; warm filesystem; RSS sampled after requests",
+              "trace":args.trace,"trace_requests":len(trace),"policies":selected_policies,
+              "checkpoint_quota_mib":args.quota_mib,"checkpoint_write_budget_mib":args.budget_mib,
+              "checkpoint_parent":str(Path(args.checkpoint_parent).resolve()) if args.checkpoint_parent else "system temporary directory",
+              "sustained_build":args.sustained_build}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     fixture=out/"fixture.c"
     build_fixture(fixture)
@@ -170,7 +215,7 @@ def run(args):
     logs=out/"logs";logs.mkdir()
     for rep in range(args.repeats):
         for scenario in ("idle","build"):
-            order=list(POLICIES)
+            order=list(selected_policies)
             random.Random(42+rep).shuffle(order)
             if scenario=="build":
                 times=[]
@@ -178,23 +223,23 @@ def run(args):
                 if times[0]["returncode"]: raise RuntimeError(times[0])
                 builds.append({"repeat":rep,"policy":"solo",**times[0]})
             for policy in order:
-                with tempfile.TemporaryDirectory() as tmp:
+                with tempfile.TemporaryDirectory(dir=args.checkpoint_parent) as tmp:
                     root=Path(tmp)
                     with server(binary,model,root,policy,logs/f"{scenario}-{rep}-{policy}.log",args.threads,args.context) as (backend,pid,command):
                         initial_rss=mem_kib(pid); initial_io=io_counts(pid)
                         if policy=="always" and scenario=="idle":
                             verification.append({"repeat":rep,**verify_backend(backend,root,args.prompt_repetitions)})
                         controller=None if policy.startswith("native") else Controller(backend,root,slots=2,policy=policy,
-                                        fingerprint=manifest["model_sha256"]+manifest["server_sha256"])
-                        timings=[]; thread=None
+                                        fingerprint=manifest["model_sha256"]+manifest["server_sha256"], quota=args.quota_mib*1024**2, budget=args.budget_mib*1024**2)
+                        timings=[]; thread=None; stop_build=threading.Event()
                         if scenario=="build":
-                            thread=threading.Thread(target=build_job,args=(fixture,out/"concurrent.o",timings))
+                            thread=threading.Thread(target=sustained_build if args.sustained_build else build_job,
+                                args=(fixture,out/"concurrent.o",timings,stop_build) if args.sustained_build else (fixture,out/"concurrent.o",timings))
                             thread.start()
                         seen=set()
                         inference_start=time.perf_counter()
                         try:
-                            for key in "ABCADB"*args.cycles:
-                                prompt=prompt_for(key,args.prompt_repetitions)
+                            for request_index,(key,prompt) in enumerate(trace):
                                 if controller:
                                     row=controller.request(key,prompt,io_pressure())
                                 else:
@@ -203,23 +248,30 @@ def run(args):
                                          "ttft_ms":completion.ttft_ms,"completion_ms":completion.total_ms,
                                          "logical_write_bytes":0,"logical_restore_bytes":0,"output":completion.text}
                                 seen.add(key)
-                                row.update(repeat=rep,scenario=scenario,policy=policy,memory=mem_kib(pid),
+                                row.update(repeat=rep,scenario=scenario,policy=policy,request_index=request_index,prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),memory=mem_kib(pid),
                                            output_sha256=hashlib.sha256(row.pop("output").encode()).hexdigest())
                                 rows.append(row)
                         finally:
                             inference_end=time.perf_counter()
-                            if thread: thread.join()
+                            if thread:
+                                stop_build.set()
+                                thread.join()
                             if controller: controller.purge()
                         if thread:
-                            if not timings or timings[0]["returncode"]: raise RuntimeError("build failed")
-                            overlap=max(0.,min(inference_end,timings[0]["end_s"])-max(inference_start,timings[0]["start_s"]))*1000
-                            builds.append({"repeat":rep,"policy":policy,"inference_overlap_ms":overlap,**timings[0]})
+                            if not timings or any(t["returncode"] for t in timings): raise RuntimeError("build failed")
+                            overlap=sum(max(0.,min(inference_end,t["end_s"])-max(inference_start,t["start_s"]))*1000 for t in timings)
+                            duration=(inference_end-inference_start)*1000
+                            builds.append({"repeat":rep,"policy":policy,"inference_overlap_ms":overlap,
+                                "inference_duration_ms":duration,"overlap_fraction":min(1.,overlap/max(duration,1e-9)),
+                                "compile_count":len(timings),"elapsed_ms":statistics.median(t["elapsed_ms"] for t in timings),
+                                "returncode":0,"start_s":timings[0]["start_s"],"end_s":timings[-1]["end_s"],
+                                "compile_times_ms":[t["elapsed_ms"] for t in timings]})
                         manifest.setdefault("run_resources",[]).append({"repeat":rep,"policy":policy,"scenario":scenario,
                             "initial_memory":initial_rss,"final_memory":mem_kib(pid),"initial_io":initial_io,"final_io":io_counts(pid),
                             "command_flags":[x for x in command[1:] if x not in (model,str(root))]})
                 (out/"events.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
     summary={"verification":verification,"policies":aggregate(rows),"builds":builds,
-             "requests":len(rows),"qualifications":["Tiny pretrained model, CPU cloud runner; not a consumer GPU benchmark.",
+             "requests":len(rows),"output_consistency":output_consistency(rows),"qualifications":["Pretrained model, CPU runner; not a consumer GPU benchmark.",
                 "RSS includes model, allocator and KV buffers. GPU not measured.",
                 "Native means automatic llama-server slot/cache selection. Native-no-ram disables optional RAM cache with the same flag as controller variants; this matches configuration, not empirically equal peak RSS.",
                 "Writes are checkpoint host file sizes, not NAND writes; native zero is uninstrumented checkpoint writes.",
@@ -242,9 +294,17 @@ def main():
     p.add_argument("--prompt-repetitions",type=int,default=4)
     p.add_argument("--repeats",type=int,default=2)
     p.add_argument("--cycles",type=int,default=3)
+    p.add_argument("--trace",choices=("legacy","mixed"),default="legacy")
+    p.add_argument("--policies",default=",".join(POLICIES))
+    p.add_argument("--quota-mib",type=int,default=128)
+    p.add_argument("--budget-mib",type=int,default=256)
+    p.add_argument("--checkpoint-parent",help="existing local directory on chosen storage device")
+    p.add_argument("--sustained-build",action="store_true")
     args=p.parse_args()
     if not 1<=args.repeats<=5 or not 1<=args.cycles<=10 or not 1<=args.threads<=8 or not 256<=args.context<=4096 or not 1<=args.prompt_repetitions<=30:
         p.error("bounded experiment: repeats 1–5, cycles 1–10, threads 1–8")
+    if not 1<=args.quota_mib<=2048 or not 1<=args.budget_mib<=8192:
+        p.error("quota 1–2048 MiB, write budget 1–8192 MiB")
     run(args)
 
 if __name__=="__main__":
