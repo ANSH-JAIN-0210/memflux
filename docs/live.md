@@ -33,3 +33,7 @@ python -m memflux.live_probe --server /path/to/llama-server --model /path/to/sto
 ```
 
 The first automated run is exploratory. It does not certify memory reduction or generality. Compare paired observations, validate correctness, and inspect manifest before making claims. Physical SSD wear and VRAM are not measured. The hosted CPU runner is not a consumer laptop.
+
+## Larger models and local reproduction
+
+See [scale-protocol.md](scale-protocol.md) for the two-Qwen mixed trace, sustained compiler load, bounded checkpoint directory on a chosen storage device, and strict raw-result validator. The GPU and actual SSD device remain unverified on hosted workers.
