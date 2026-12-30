@@ -1,0 +1,473 @@
+{
+  "model_source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "server_sha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "requests": 576,
+  "repeats": 2,
+  "trace": "mixed",
+  "restoration_verified": true,
+  "output_consistency": {
+    "unique_prompts": 8,
+    "mismatch_count": 1,
+    "mismatched_prompt_sha256": [
+      "5f9a69b47df17b01486d1d3ac771e8fbd2790fc232d26d9cfdc4272cd5d3fd3f"
+    ]
+  },
+  "paired_vs_replay": [
+    {
+      "scenario": "idle",
+      "policy": "native",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 30.22351999999273,
+          "replay_p95_ms": 1484.6167,
+          "reduction_pct": 97.9642206638257
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 24.787641999978405,
+          "replay_p95_ms": 1487.7549,
+          "reduction_pct": 98.33388940611263
+        }
+      ],
+      "median_reduction_pct": 98.14905503496917
+    },
+    {
+      "scenario": "idle",
+      "policy": "native-no-ram",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 1553.2964420000042,
+          "replay_p95_ms": 1484.6167,
+          "reduction_pct": -4.6260925126333365
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 1490.6667490000132,
+          "replay_p95_ms": 1487.7549,
+          "reduction_pct": -0.19572101560635174
+        }
+      ],
+      "median_reduction_pct": -2.410906764119844
+    },
+    {
+      "scenario": "idle",
+      "policy": "always",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 39.005,
+          "replay_p95_ms": 1484.6167,
+          "reduction_pct": 97.37272253504894
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 38.373,
+          "replay_p95_ms": 1487.7549,
+          "reduction_pct": 97.4207445056978
+        }
+      ],
+      "median_reduction_pct": 97.39673352037337
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 37.6333,
+          "replay_p95_ms": 1484.6167,
+          "reduction_pct": 97.46511675370483
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 37.3753,
+          "replay_p95_ms": 1487.7549,
+          "reduction_pct": 97.48780528298042
+        }
+      ],
+      "median_reduction_pct": 97.47646101834263
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive-no-pressure",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 33.5025,
+          "replay_p95_ms": 1484.6167,
+          "reduction_pct": 97.74335692168893
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 34.2394,
+          "replay_p95_ms": 1487.7549,
+          "reduction_pct": 97.69858597004117
+        }
+      ],
+      "median_reduction_pct": 97.72097144586505
+    },
+    {
+      "scenario": "build",
+      "policy": "native",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 35.276088000046,
+          "replay_p95_ms": 2645.0221,
+          "reduction_pct": 98.66632161598778
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 34.717686000021786,
+          "replay_p95_ms": 2644.3216,
+          "reduction_pct": 98.68708533787941
+        }
+      ],
+      "median_reduction_pct": 98.6767034769336
+    },
+    {
+      "scenario": "build",
+      "policy": "native-no-ram",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 2645.9113069999776,
+          "replay_p95_ms": 2645.0221,
+          "reduction_pct": -0.03361813120493141
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 2524.981562999983,
+          "replay_p95_ms": 2644.3216,
+          "reduction_pct": 4.5130681911011585
+        }
+      ],
+      "median_reduction_pct": 2.2397250299481137
+    },
+    {
+      "scenario": "build",
+      "policy": "always",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 45.1213,
+          "replay_p95_ms": 2645.0221,
+          "reduction_pct": 98.29410499065396
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 44.8626,
+          "replay_p95_ms": 2644.3216,
+          "reduction_pct": 98.30343631425164
+        }
+      ],
+      "median_reduction_pct": 98.2987706524528
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 46.8553,
+          "replay_p95_ms": 2645.0221,
+          "reduction_pct": 98.22854788245436
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 45.1849,
+          "replay_p95_ms": 2644.3216,
+          "reduction_pct": 98.29124793292918
+        }
+      ],
+      "median_reduction_pct": 98.25989790769177
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive-no-pressure",
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "policy_p95_ms": 44.4617,
+          "replay_p95_ms": 2645.0221,
+          "reduction_pct": 98.31904240043968
+        },
+        {
+          "repeat": 1,
+          "policy_p95_ms": 44.6514,
+          "replay_p95_ms": 2644.3216,
+          "reduction_pct": 98.31142323989637
+        }
+      ],
+      "median_reduction_pct": 98.31523282016803
+    }
+  ],
+  "policies": [
+    {
+      "scenario": "build",
+      "policy": "native",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 26.966019500036964,
+      "p95_resume_ms": 35.19294400001627,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 643088
+    },
+    {
+      "scenario": "build",
+      "policy": "native-no-ram",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 1457.2142379999918,
+      "p95_resume_ms": 2633.0635230000044,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 629092
+    },
+    {
+      "scenario": "build",
+      "policy": "replay",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 1594.8371,
+      "p95_resume_ms": 2644.8331,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 629016
+    },
+    {
+      "scenario": "build",
+      "policy": "always",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 35.673249999999996,
+      "p95_resume_ms": 44.8626,
+      "writes_bytes": 78326672,
+      "restores": 26,
+      "max_sampled_rss_kib": 629048
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 41.743399999999994,
+      "p95_resume_ms": 45.9426,
+      "writes_bytes": 78326672,
+      "restores": 26,
+      "max_sampled_rss_kib": 629060
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive-no-pressure",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 34.5158,
+      "p95_resume_ms": 44.4617,
+      "writes_bytes": 78326672,
+      "restores": 26,
+      "max_sampled_rss_kib": 629040
+    },
+    {
+      "scenario": "idle",
+      "policy": "native",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 23.34518600001445,
+      "p95_resume_ms": 30.004732999998396,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 643080
+    },
+    {
+      "scenario": "idle",
+      "policy": "native-no-ram",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 928.3333115000048,
+      "p95_resume_ms": 1491.1559120000036,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 629024
+    },
+    {
+      "scenario": "idle",
+      "policy": "replay",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 927.5313000000001,
+      "p95_resume_ms": 1485.2523,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 629036
+    },
+    {
+      "scenario": "idle",
+      "policy": "always",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 30.65475,
+      "p95_resume_ms": 38.4467,
+      "writes_bytes": 78326672,
+      "restores": 26,
+      "max_sampled_rss_kib": 629132
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 29.831400000000002,
+      "p95_resume_ms": 37.3753,
+      "writes_bytes": 78326672,
+      "restores": 26,
+      "max_sampled_rss_kib": 629136
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive-no-pressure",
+      "requests": 48,
+      "resumed": 32,
+      "p50_resume_ms": 29.89885,
+      "p95_resume_ms": 33.5025,
+      "writes_bytes": 78326672,
+      "restores": 26,
+      "max_sampled_rss_kib": 629064
+    }
+  ],
+  "checkpoint_utilization": [
+    {
+      "scenario": "idle",
+      "policy": "native",
+      "p95_all_requests_ms": 930.8768859999645,
+      "logical_write_bytes": 0,
+      "logical_restore_bytes": 0,
+      "restore_to_write_byte_ratio": null,
+      "resumes_restored": 0,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "idle",
+      "policy": "native-no-ram",
+      "p95_all_requests_ms": 1491.1559120000036,
+      "logical_write_bytes": 0,
+      "logical_restore_bytes": 0,
+      "restore_to_write_byte_ratio": null,
+      "resumes_restored": 0,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "idle",
+      "policy": "replay",
+      "p95_all_requests_ms": 1485.2523,
+      "logical_write_bytes": 0,
+      "logical_restore_bytes": 0,
+      "restore_to_write_byte_ratio": null,
+      "resumes_restored": 0,
+      "resumes_replayed": 26
+    },
+    {
+      "scenario": "idle",
+      "policy": "always",
+      "p95_all_requests_ms": 942.148,
+      "logical_write_bytes": 78326672,
+      "logical_restore_bytes": 55975024,
+      "restore_to_write_byte_ratio": 0.714635545858504,
+      "resumes_restored": 26,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive",
+      "p95_all_requests_ms": 1079.9777,
+      "logical_write_bytes": 78326672,
+      "logical_restore_bytes": 55975024,
+      "restore_to_write_byte_ratio": 0.714635545858504,
+      "resumes_restored": 26,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive-no-pressure",
+      "p95_all_requests_ms": 943.9947,
+      "logical_write_bytes": 78326672,
+      "logical_restore_bytes": 55975024,
+      "restore_to_write_byte_ratio": 0.714635545858504,
+      "resumes_restored": 26,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "build",
+      "policy": "native",
+      "p95_all_requests_ms": 1645.871370000009,
+      "logical_write_bytes": 0,
+      "logical_restore_bytes": 0,
+      "restore_to_write_byte_ratio": null,
+      "resumes_restored": 0,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "build",
+      "policy": "native-no-ram",
+      "p95_all_requests_ms": 2633.0635230000044,
+      "logical_write_bytes": 0,
+      "logical_restore_bytes": 0,
+      "restore_to_write_byte_ratio": null,
+      "resumes_restored": 0,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "build",
+      "policy": "replay",
+      "p95_all_requests_ms": 2644.8331,
+      "logical_write_bytes": 0,
+      "logical_restore_bytes": 0,
+      "restore_to_write_byte_ratio": null,
+      "resumes_restored": 0,
+      "resumes_replayed": 26
+    },
+    {
+      "scenario": "build",
+      "policy": "always",
+      "p95_all_requests_ms": 1646.3708,
+      "logical_write_bytes": 78326672,
+      "logical_restore_bytes": 55975024,
+      "restore_to_write_byte_ratio": 0.714635545858504,
+      "resumes_restored": 26,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive",
+      "p95_all_requests_ms": 1662.4226,
+      "logical_write_bytes": 78326672,
+      "logical_restore_bytes": 55975024,
+      "restore_to_write_byte_ratio": 0.714635545858504,
+      "resumes_restored": 26,
+      "resumes_replayed": 0
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive-no-pressure",
+      "p95_all_requests_ms": 1653.6543,
+      "logical_write_bytes": 78326672,
+      "logical_restore_bytes": 55975024,
+      "restore_to_write_byte_ratio": 0.714635545858504,
+      "resumes_restored": 26,
+      "resumes_replayed": 0
+    }
+  ],
+  "min_build_overlap_fraction": 0.9999990489406143,
+  "max_build_overlap_fraction": 0.9999992913347902,
+  "limitations": [
+    "descriptive paired repeats, not independent request samples",
+    "warm filesystem; actual physical device and NAND writes not established",
+    "server RSS sampled, not global memory or GPU VRAM",
+    "native-no-ram matches cache flag, not a strict equal-byte memory cap"
+  ]
+}

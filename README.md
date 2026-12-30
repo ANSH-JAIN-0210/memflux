@@ -29,6 +29,8 @@ See [docs/live.md](docs/live.md). A dedicated local llama-server and GGUF model 
 
 ## Evidence
 
+**Scale experiment:** [Qwen 0.5B/1.5B CPU results](results/scale-qwen/README.md) — 1,152 additional real trace requests, 2,376 cumulative across all pretrained-model experiments. The 0.5B explicit checks passed, but one prompt differed across full-trace cache paths; 1.5B failed strict cold-replay restoration checks for both repeats. Both recorded large latency reductions versus replay, but output divergence prevents unconditional speedup or equivalence claims. Native RAM caching remained fastest; adaptive did not reduce writes on the mixed trace. A dedicated warm-cache diagnostic is being run.
+
 **Scale protocol:** [Qwen 0.5B and 1.5B mixed-session benchmark](docs/scale-protocol.md), including an artifact validator and a local reproduction command. The hosted workflow uses pinned model and engine hashes, a matched no-RAM-cache control and sustained compiler load. See [scale workflow](.github/workflows/scale-research.yml).
 
 **Replication:** [two-model CPU extension](results/live-cpu-extension/README.md) adds 864 live requests and a cache-matched native control. SmolLM2 135M always-checkpoint p95 was 31.29 ms versus 778.87 ms replay (96.0% lower) under concurrent build; native RAM caching was still fastest at 16.24 ms. Adaptive wrote the same logical bytes as always-save on this expanded trace. Total live requests across both experiments: 1,224. No GPU or physical RAM replacement claim.

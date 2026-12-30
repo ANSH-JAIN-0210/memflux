@@ -1,6 +1,6 @@
 # MemFlux: Workload-aware local AI session checkpoint scheduling
 
-**Preliminary technical report — simulation only**
+**Living technical report — historical simulation and measured pretrained CPU experiments**
 
 ## Abstract
 Local inference sessions may compete with foreground development tools for memory and storage. MemFlux implements a serialized session controller and compares checkpoint policies in a deterministic cost model. A pressure-aware admission policy trades lower proxy writes for higher simulated resume latency on the modeled contention workload. No live inference performance or physical storage savings are established.
@@ -29,3 +29,7 @@ A single-layer, byte-token, randomly initialized causal-attention implementation
 ## v0.3 actual pretrained model experiment
 
 The GitHub Actions run [52659140379](https://github.com/ANSH-JAIN-0210/memflux/actions/runs/52659140379) passed using llama.cpp b13368 and a pretrained TinyStories Q8_0 GGUF on CPU. See [full measured results](../results/live-cpu/README.md), [events](../results/live-cpu/events.jsonl), [summary](../results/live-cpu/summary.json) and [manifest](../results/live-cpu/manifest.json). Always-save improved p95 versus replay during the compiler workload, but native cache was fastest overall; adaptive reduced logical checkpoint writes at the expense of tail latency. This is an exploratory two-repeat pilot on a cloud CPU with a tiny model, not evidence of a universal speedup or memory savings.
+
+## Qwen scale experiment
+
+See [validated scale evidence](../results/scale-qwen/README.md). Two official Qwen2.5 Instruct models completed 576 trace requests each, for 2,376 cumulative actual pretrained requests. The new mixed trace and sustained compiler workload improve the breadth of the original pilot; cache-path output divergence limits the interpretation. Native RAM caching was fastest, and adaptive did not reduce logical writes relative to always-save. The strict 1.5B cold-restoration gate failed; no validated same-output speedup is claimed for it.
