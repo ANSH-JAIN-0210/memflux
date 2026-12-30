@@ -1,0 +1,106 @@
+[
+  {
+    "session": "A",
+    "prompt_sha256": "de2bd66226f463fe88e50efe77df7abb16ed003f6c5decc72b9d0ea5e87162d6",
+    "hashes": {
+      "restore": [
+        "d46558891a2ebb5c7ba764c9780db1ad5607f2d394e9eadadb1d6854ace4ea3e"
+      ],
+      "resident": [
+        "d46558891a2ebb5c7ba764c9780db1ad5607f2d394e9eadadb1d6854ace4ea3e"
+      ],
+      "native_repeated": [
+        "d46558891a2ebb5c7ba764c9780db1ad5607f2d394e9eadadb1d6854ace4ea3e"
+      ],
+      "controller_cold": [
+        "88f61312e3822c107b72101af9f489cfd485968a42422d3cbc2c5c068c60c7c1"
+      ]
+    },
+    "observations": {
+      "restore": 60,
+      "resident": 32,
+      "native_repeated": 28,
+      "controller_cold": 36
+    },
+    "restored_matches_resident": true,
+    "restored_matches_native_repeated": true,
+    "restored_matches_cold": false
+  },
+  {
+    "session": "B",
+    "prompt_sha256": "5f9a69b47df17b01486d1d3ac771e8fbd2790fc232d26d9cfdc4272cd5d3fd3f",
+    "hashes": {
+      "restore": [
+        "9e02bac9f665a5a48dbaefe9f83bc63012e70a3e0f6888faecd53dcb29cd27bc"
+      ],
+      "resident": [
+        "9e02bac9f665a5a48dbaefe9f83bc63012e70a3e0f6888faecd53dcb29cd27bc"
+      ],
+      "native_repeated": [
+        "9e02bac9f665a5a48dbaefe9f83bc63012e70a3e0f6888faecd53dcb29cd27bc"
+      ],
+      "controller_cold": [
+        "e3ed6e820f249312cf004dd1a2f9429013fb8242c2fb43b493c1fef1c16439bb"
+      ]
+    },
+    "observations": {
+      "restore": 48,
+      "resident": 16,
+      "native_repeated": 20,
+      "controller_cold": 32
+    },
+    "restored_matches_resident": true,
+    "restored_matches_native_repeated": true,
+    "restored_matches_cold": false
+  },
+  {
+    "session": "C",
+    "prompt_sha256": "fb8bbf276db2b7fc5d7355512b0050d0f0afb319867eeea34233fd17e86d9a0d",
+    "hashes": {
+      "restore": [
+        "a8ab71d72e86eb37fbc8030e92ce92ba4cddea0c50209964b092f7975cc9bd77"
+      ],
+      "resident": [],
+      "native_repeated": [
+        "a8ab71d72e86eb37fbc8030e92ce92ba4cddea0c50209964b092f7975cc9bd77"
+      ],
+      "controller_cold": [
+        "7356d7c4be879d426766a221625f07149a1df5791122794d2853b8b2eefa30d0"
+      ]
+    },
+    "observations": {
+      "restore": 36,
+      "resident": 0,
+      "native_repeated": 12,
+      "controller_cold": 28
+    },
+    "restored_matches_resident": null,
+    "restored_matches_native_repeated": true,
+    "restored_matches_cold": false
+  },
+  {
+    "session": "D",
+    "prompt_sha256": "ba3256fd6a7df755d7f9dcda5c5ca4e0b144b9bacd198a921efea426c11c679d",
+    "hashes": {
+      "restore": [
+        "b5290992431612cfbbb6c40bcfe810444d1d58b3c7fdcc3c12bc32b0737157d8"
+      ],
+      "resident": [],
+      "native_repeated": [
+        "b5290992431612cfbbb6c40bcfe810444d1d58b3c7fdcc3c12bc32b0737157d8"
+      ],
+      "controller_cold": [
+        "fd1c9a49a28d4a11f0e864b4687a993d3620c7f6599e356ce3a15e3bb5002e09"
+      ]
+    },
+    "observations": {
+      "restore": 12,
+      "resident": 0,
+      "native_repeated": 4,
+      "controller_cold": 20
+    },
+    "restored_matches_resident": null,
+    "restored_matches_native_repeated": true,
+    "restored_matches_cold": false
+  }
+]

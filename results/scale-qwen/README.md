@@ -32,3 +32,7 @@ Both source ZIP archives were downloaded and verified against GitHub's artifact 
 Each subdirectory contains the original manifest and summary, losslessly compressed raw events and the independently validated analysis. Reproduce using `python -m memflux.scale_report results/scale-qwen/qwen-0.5b` and the same command for qwen-1.5b. Both artifact grids and their aggregates validated. The 1.5B correctness failure remains explicitly recorded.
 
 The original cloud-runner artifacts (including logs) are temporarily retained by GitHub. The durable raw data in this repository is sufficient to recompute every reported event-based statistic. No GPU results, consumer SSD measurement, peer review, production claims or hardware replacement claim.
+
+### Trace-level forensic result
+
+A direct hash-set comparison in each model’s `cache-path-analysis.json` confirms that all four restored prompt groups match the native repeated-request outputs. Both groups with an observed controller resident hit match restored outputs as well. In the 0.5B run three of four restored prompt groups matched cold output; in the 1.5B run zero of four did. Hence the issue appears cache-path dependent, not unique to disk checkpoints. This is a trace observation, not proof of a numerical or engine-level cause. Native repeated requests are not independently instrumented cache hits. The strict output-equivalence gate still fails.
