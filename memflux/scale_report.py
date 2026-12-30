@@ -80,13 +80,25 @@ def validate(directory: Path) -> dict:
             paired.append({"scenario":scenario,"policy":policy,
                            "per_repeat":values,
                            "median_reduction_pct":statistics.median(v["reduction_pct"] for v in values) if values else None})
+    totals=[]
+    for scenario in ("idle","build"):
+        for policy in policies:
+            group=[r for r in rows if r["scenario"]==scenario and r["policy"]==policy]
+            written=sum(r["logical_write_bytes"] for r in group)
+            restored=sum(r.get("logical_restore_bytes",0) for r in group)
+            totals.append({"scenario":scenario,"policy":policy,
+                "p95_all_requests_ms":percentile([r["ttft_ms"] for r in group],.95),
+                "logical_write_bytes":written,"logical_restore_bytes":restored,
+                "restore_to_write_byte_ratio":restored/written if written else None,
+                "resumes_restored":sum(r["resumed"] and r["action"]=="restore" for r in group),
+                "resumes_replayed":sum(r["resumed"] and r["action"] in ("replay","replay-fallback") for r in group)})
     builds = [b for b in summary["builds"] if b["policy"] != "solo"]
     return {
         "model_source":manifest["model_source"],"model_sha256":manifest["model_sha256"],
         "server_sha256":manifest["server_sha256"],"platform":manifest["platform"],
         "requests":len(rows),"repeats":repeats,"trace":manifest["trace"],
         "restoration_verified":all_verified,"output_consistency":output,
-        "paired_vs_replay":paired,"policies":summary["policies"],
+        "paired_vs_replay":paired,"policies":summary["policies"],"checkpoint_utilization":totals,
         "min_build_overlap_fraction":min((b["overlap_fraction"] for b in builds),default=None),
         "max_build_overlap_fraction":max((b["overlap_fraction"] for b in builds),default=None),
         "limitations":["descriptive paired repeats, not independent request samples",

@@ -1,0 +1,56 @@
+name: checkpoint-diagnostics
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/checkpoint-diagnostics.yml'
+permissions:
+  contents: read
+jobs:
+  scale:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: qwen-0.5b
+            url: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
+            sha256: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+          - model: qwen-1.5b
+            url: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+            sha256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download pinned engine and verified model
+        env:
+          MODEL_URL: ${{ matrix.url }}
+          MODEL_SHA: ${{ matrix.sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine"
+          curl -fsSL --retry 2 https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz -o "$RUNNER_TEMP/engine.tar.gz"
+          tar -xzf "$RUNNER_TEMP/engine.tar.gz" -C "$RUNNER_TEMP/engine"
+          server="$(find "$RUNNER_TEMP/engine" -type f -name llama-server | head -1)"
+          test -n "$server"
+          chmod +x "$server"
+          echo "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006  $server" | sha256sum -c -
+          curl -fsSL --retry 2 "$MODEL_URL" -o "$RUNNER_TEMP/model.gguf"
+          echo "$MODEL_SHA  $RUNNER_TEMP/model.gguf" | sha256sum -c -
+          echo "MEMFLUX_SERVER=$server" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$server")" >> "$GITHUB_ENV"
+      - name: Compare warm resident and restored output
+        env:
+          MODEL_URL: ${{ matrix.url }}
+        run: |
+          python -m memflux.checkpoint_diagnostics --server "$MEMFLUX_SERVER" --model "$RUNNER_TEMP/model.gguf" --release b13368 --model-source "$MODEL_URL" --out diagnostic-results
+      - name: Preserve results and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: memflux-diagnostic-${{ matrix.model }}
+          path: diagnostic-results/
+          retention-days: 30
