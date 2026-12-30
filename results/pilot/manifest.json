@@ -1,0 +1,35 @@
+{
+  "backend": "synthetic",
+  "seed": 42,
+  "cycles": 12,
+  "repeats": 5,
+  "slots": 2,
+  "fingerprint": null,
+  "policies": [
+    "replay",
+    "always",
+    "threshold",
+    "adaptive",
+    "adaptive-no-pressure"
+  ],
+  "scenarios": [
+    "idle",
+    "switch-build",
+    "low-reuse"
+  ],
+  "quota_bytes": 134217728,
+  "write_budget_bytes": 268435456,
+  "hardware": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "cpu_count": 9,
+    "free_disk_bytes": 19045564416,
+    "meminfo": {
+      "MemTotal": "10206448 kB",
+      "MemAvailable": "9553996 kB",
+      "SwapTotal": "0 kB"
+    }
+  },
+  "pressure_source": "scripted proxy",
+  "status": "complete"
+}

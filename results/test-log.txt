@@ -1,0 +1,19 @@
+test_adaptive_pressure (test_core.Core.test_adaptive_pressure) ... ok
+test_concurrency (test_core.Core.test_concurrency) ... ok
+test_corrupt_snapshot (test_core.Core.test_corrupt_snapshot) ... ok
+test_failed_restore_replay (test_core.Core.test_failed_restore_replay) ... ok
+test_failure_poison (test_core.Core.test_failure_poison) ... ok
+test_nonempty_directory_rejected (test_core.Core.test_nonempty_directory_rejected) ... ok
+test_nonlocal_server_rejected (test_core.Core.test_nonlocal_server_rejected) ... ok
+test_prefix_change (test_core.Core.test_prefix_change) ... ok
+test_quota (test_core.Core.test_quota) ... ok
+test_restore_and_isolation (test_core.Core.test_restore_and_isolation) ... ok
+test_write_budget (test_core.Core.test_write_budget) ... ok
+test_protocol_contract (test_http.Adapter.test_protocol_contract) ... ok
+test_changed_prefix (test_tensor.Tensor.test_changed_prefix) ... ok
+test_checkpoint_logits (test_tensor.Tensor.test_checkpoint_logits) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.330s
+
+OK

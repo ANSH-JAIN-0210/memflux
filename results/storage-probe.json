@@ -1,0 +1,58 @@
+{
+  "description": "Measured local filesystem + compiler fixture. Elapsed time includes parent observation delay; reads may be page cached. Not a physical SSD benchmark.",
+  "rows": [
+    {
+      "repeat": 0,
+      "mode": "write-read",
+      "elapsed_ms": 11466.943238,
+      "fsync_write_ms": 4.476108000005752,
+      "warm_read_ms": 20.246691000011197,
+      "logical_write_bytes": 8388608
+    },
+    {
+      "repeat": 0,
+      "mode": "solo",
+      "elapsed_ms": 10823.497453000016,
+      "fsync_write_ms": 0.0,
+      "warm_read_ms": 0.0,
+      "logical_write_bytes": 0
+    },
+    {
+      "repeat": 1,
+      "mode": "write-read",
+      "elapsed_ms": 9736.601672999996,
+      "fsync_write_ms": 5.42482899999186,
+      "warm_read_ms": 8.213456000021324,
+      "logical_write_bytes": 8388608
+    },
+    {
+      "repeat": 1,
+      "mode": "solo",
+      "elapsed_ms": 10565.433708,
+      "fsync_write_ms": 0.0,
+      "warm_read_ms": 0.0,
+      "logical_write_bytes": 0
+    },
+    {
+      "repeat": 2,
+      "mode": "solo",
+      "elapsed_ms": 8417.232876000015,
+      "fsync_write_ms": 0.0,
+      "warm_read_ms": 0.0,
+      "logical_write_bytes": 0
+    },
+    {
+      "repeat": 2,
+      "mode": "write-read",
+      "elapsed_ms": 7710.5363300000245,
+      "fsync_write_ms": 12.287369999967268,
+      "warm_read_ms": 8.700285000031727,
+      "logical_write_bytes": 8388608
+    }
+  ],
+  "median_elapsed_ms": {
+    "solo": 10565.433708,
+    "write-read": 9736.601672999996
+  },
+  "median_fsync_ms": 5.42482899999186
+}

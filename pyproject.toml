@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "memflux-research"
+version = "0.2.0"
+description = "Session checkpoint policy research for local inference"
+requires-python = ">=3.11"
+dependencies = []
+[project.optional-dependencies]
+tensor = ["numpy>=1.26"]
+[project.scripts]
+memflux = "memflux.cli:main"
+[tool.setuptools.packages.find]
+include = ["memflux*"]
