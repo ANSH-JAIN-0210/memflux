@@ -27,7 +27,7 @@ from .backend import Llama
 from .core import Controller, file_digest
 from .telemetry import io_pressure
 
-POLICIES = ("native", "replay", "always", "adaptive", "adaptive-no-pressure")
+POLICIES = ("native", "native-no-ram", "replay", "always", "adaptive", "adaptive-no-pressure")
 
 def mem_kib(pid):
     values = {}
@@ -58,12 +58,12 @@ def port():
         return sock.getsockname()[1]
 
 @contextlib.contextmanager
-def server(binary, model, root, policy, log_path, threads):
+def server(binary, model, root, policy, log_path, threads, context):
     endpoint = port()
     help_text = subprocess.run([binary, "--help"], capture_output=True, text=True, timeout=30)
     help_text = help_text.stdout + help_text.stderr
     args = [binary, "-m", model, "--host", "127.0.0.1", "--port", str(endpoint),
-            "-np", "2", "-c", "512", "-t", str(threads), "-ngl", "0", "--slots",
+            "-np", "2", "-c", str(context), "-t", str(threads), "-ngl", "0", "--slots",
             "--slot-save-path", str(root)]
     if policy != "native" and "--cache-ram" in help_text:
         args += ["--cache-ram", "0"]
@@ -95,14 +95,14 @@ def server(binary, model, root, policy, log_path, threads):
                 proc.kill()
                 proc.wait()
 
-def prompt_for(k):
+def prompt_for(k, repetitions=4):
     topics = {
         "A": "Lily found a bright green frog beside a quiet pond. She wondered where the frog lived. ",
         "B": "Tom made a paper boat and carried it to the blue river. He wanted to see where it would sail. ",
         "C": "Mia walked through the forest and heard the birds. A small rabbit hid behind a tree. ",
         "D": "Ben baked a cake for his sister. He put a candle on top and waited for her to arrive. ",
     }
-    return topics[k] * 4 + "Then"
+    return topics[k] * repetitions + "Then"
 
 def build_fixture(path):
     path.write_text("\n".join(f"int f{i}(int x) {{ return (x ^ {i}) * 17 + x / 3; }}" for i in range(3500)))
@@ -111,12 +111,13 @@ def build_job(source, output, rows):
     start = time.perf_counter()
     result = subprocess.run(["cc", "-O2", "-c", str(source), "-o", str(output)],
                             capture_output=True, text=True, timeout=120)
-    rows.append({"elapsed_ms": (time.perf_counter()-start)*1000, "returncode": result.returncode})
+    end=time.perf_counter()
+    rows.append({"elapsed_ms": (end-start)*1000, "returncode": result.returncode, "start_s":start,"end_s":end})
     if result.returncode:
         rows[-1]["error"] = result.stderr[-2000:]
 
-def verify_backend(backend, root):
-    prompt = prompt_for("A")
+def verify_backend(backend, root, repetitions):
+    prompt = prompt_for("A", repetitions)
     backend.erase(0)
     baseline = backend.complete(0, prompt).text
     backend.save(0, "verification.kv")
@@ -160,7 +161,7 @@ def run(args):
               "server_sha256":file_digest(Path(binary)), "server_release":args.release,
               "platform":platform.platform(), "cpu_count":os.cpu_count(), "threads":args.threads,
               "cpu_only":True,"repeats":args.repeats,"cycles":args.cycles,
-              "context_total":512,"slots":2,
+              "context_total":args.context,"slots":2,"prompt_repetitions":args.prompt_repetitions,
               "measurement":"actual pretrained inference; cloud CPU; warm filesystem; RSS sampled after requests"}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
     fixture=out/"fixture.c"
@@ -179,20 +180,21 @@ def run(args):
             for policy in order:
                 with tempfile.TemporaryDirectory() as tmp:
                     root=Path(tmp)
-                    with server(binary,model,root,policy,logs/f"{scenario}-{rep}-{policy}.log",args.threads) as (backend,pid,command):
+                    with server(binary,model,root,policy,logs/f"{scenario}-{rep}-{policy}.log",args.threads,args.context) as (backend,pid,command):
                         initial_rss=mem_kib(pid); initial_io=io_counts(pid)
                         if policy=="always" and scenario=="idle":
-                            verification.append({"repeat":rep,**verify_backend(backend,root)})
-                        controller=None if policy=="native" else Controller(backend,root,slots=2,policy=policy,
+                            verification.append({"repeat":rep,**verify_backend(backend,root,args.prompt_repetitions)})
+                        controller=None if policy.startswith("native") else Controller(backend,root,slots=2,policy=policy,
                                         fingerprint=manifest["model_sha256"]+manifest["server_sha256"])
                         timings=[]; thread=None
                         if scenario=="build":
                             thread=threading.Thread(target=build_job,args=(fixture,out/"concurrent.o",timings))
                             thread.start()
                         seen=set()
+                        inference_start=time.perf_counter()
                         try:
                             for key in "ABCADB"*args.cycles:
-                                prompt=prompt_for(key)
+                                prompt=prompt_for(key,args.prompt_repetitions)
                                 if controller:
                                     row=controller.request(key,prompt,io_pressure())
                                 else:
@@ -205,11 +207,13 @@ def run(args):
                                            output_sha256=hashlib.sha256(row.pop("output").encode()).hexdigest())
                                 rows.append(row)
                         finally:
+                            inference_end=time.perf_counter()
                             if thread: thread.join()
                             if controller: controller.purge()
                         if thread:
                             if not timings or timings[0]["returncode"]: raise RuntimeError("build failed")
-                            builds.append({"repeat":rep,"policy":policy,**timings[0]})
+                            overlap=max(0.,min(inference_end,timings[0]["end_s"])-max(inference_start,timings[0]["start_s"]))*1000
+                            builds.append({"repeat":rep,"policy":policy,"inference_overlap_ms":overlap,**timings[0]})
                         manifest.setdefault("run_resources",[]).append({"repeat":rep,"policy":policy,"scenario":scenario,
                             "initial_memory":initial_rss,"final_memory":mem_kib(pid),"initial_io":initial_io,"final_io":io_counts(pid),
                             "command_flags":[x for x in command[1:] if x not in (model,str(root))]})
@@ -217,7 +221,7 @@ def run(args):
     summary={"verification":verification,"policies":aggregate(rows),"builds":builds,
              "requests":len(rows),"qualifications":["Tiny pretrained model, CPU cloud runner; not a consumer GPU benchmark.",
                 "RSS includes model, allocator and KV buffers. GPU not measured.",
-                "Native means automatic llama-server slot/cache selection, not explicit controller slots.",
+                "Native means automatic llama-server slot/cache selection. Native-no-ram disables optional RAM cache with the same flag as controller variants; this matches configuration, not empirically equal peak RSS.",
                 "Writes are checkpoint host file sizes, not NAND writes; native zero is uninstrumented checkpoint writes.",
                 "Compiler wall time may include overlapping work only during request execution."]}
     (out/"summary.json").write_text(json.dumps(summary,indent=2))
@@ -234,10 +238,12 @@ def main():
     p.add_argument("--release",required=True)
     p.add_argument("--out",required=True)
     p.add_argument("--threads",type=int,default=2)
+    p.add_argument("--context",type=int,default=512)
+    p.add_argument("--prompt-repetitions",type=int,default=4)
     p.add_argument("--repeats",type=int,default=2)
     p.add_argument("--cycles",type=int,default=3)
     args=p.parse_args()
-    if not 1<=args.repeats<=5 or not 1<=args.cycles<=10 or not 1<=args.threads<=8:
+    if not 1<=args.repeats<=5 or not 1<=args.cycles<=10 or not 1<=args.threads<=8 or not 256<=args.context<=4096 or not 1<=args.prompt_repetitions<=30:
         p.error("bounded experiment: repeats 1–5, cycles 1–10, threads 1–8")
     run(args)
 

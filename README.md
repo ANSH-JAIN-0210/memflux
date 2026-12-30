@@ -1,6 +1,6 @@
 # MemFlux
 
-**Research prototype v0.1.0** — local AI session checkpoint scheduling under resource contention.
+**Research prototype v0.3.0** — local AI session checkpoint scheduling under resource contention.
 
 Inspired by MiniMax MFlashKV, this project investigates a narrower question: when should an idle local inference session be saved to a file, and when should it be replayed? Our scheduler uses historical reuse, observed costs and I/O-pressure signals. It works at whole-session granularity.
 
@@ -23,9 +23,9 @@ python -m memflux.storage_probe --out private-runs/storage.json --repeats 3
 
 The optional storage probe needs a C compiler and an existing parent directory. It measures a small generated compilation workload with and without an 8 MiB write/fsync/read sequence. It does not identify the physical storage medium. The result includes observation delay and may use the OS page cache.
 
-## Live backend (experimental; not validated against a real model)
+## Live backend (small pretrained CPU model validated)
 
-See [docs/live.md](docs/live.md). A dedicated local llama-server and GGUF model are required. The adapter's HTTP contract has been tested against a mock server. Do not point it at an existing service or production workload. The exclusive owner must control all configured slots.
+See [docs/live.md](docs/live.md). A dedicated local llama-server and GGUF model are required. The adapter's HTTP contract has been tested against a mock server and the actual llama.cpp b13368 CPU server. Do not point it at an existing service or production workload. The exclusive owner must control all configured slots.
 
 ## Evidence
 
@@ -38,7 +38,7 @@ See [docs/live.md](docs/live.md). A dedicated local llama-server and GGUF model 
 - [Portfolio case study](docs/portfolio.html)
 - [Career and release kit](docs/career.md)
 
-The current result is a feasibility pilot. No peer review, upstream pull request or real LLM comparative evaluation has happened. See [the upstream project](https://github.com/MiniMax-AI/MFlashKV) for the accelerator-NVMe system that inspired this exploration; this is an independent project.
+The current result is a feasibility pilot. No peer review or upstream pull request has happened. The initial real pretrained CPU evaluation is described below. See [the upstream project](https://github.com/MiniMax-AI/MFlashKV) for the accelerator-NVMe system that inspired this exploration; this is an independent project.
 
 ## Next release gates
 
@@ -60,4 +60,24 @@ python -m pip install numpy
 OPENBLAS_NUM_THREADS=1 python -m memflux.tensor_probe --out private-runs/tensor.json
 ```
 
-See [tensor experiment output](results/tensor-probe.json). The project now has 14 automated tests (two require NumPy). The previously published LinkedIn post refers to v0.1 evidence.
+See [tensor experiment output](results/tensor-probe.json). The project now has 14 automated tests (two require NumPy). The prior pilot and tensor experiment are retained for reproducibility.
+
+## v0.3 measured pretrained-model results
+
+[Real CPU benchmark evidence](results/live-cpu/README.md) · [GitHub Actions run](https://github.com/ANSH-JAIN-0210/memflux/actions/runs/52659140379)
+
+A successful hosted Linux CPU experiment used official llama.cpp b13368 and a pinned pretrained TinyStories Q8_0 GGUF. It ran **360 requests** across five policies, two scenarios and two repeats. Both checkpoint verification trials matched greedy continuation before and after restore. All four session prompts had identical completion hashes across policies.
+
+| Build scenario | p95 resume (ms) | MemFlux logical checkpoint writes |
+|---|---:|---:|
+| Native automatic cache | 3.49 | 0 (not instrumented as checkpoint files) |
+| Replay | 17.07 | 0 |
+| Always save | 6.63 | 20,595,616 B |
+| Adaptive | 14.50 | 14,802,208 B |
+| Adaptive without pressure | 7.18 | 20,595,616 B |
+
+Always-save improved p95 versus replay by about 61%, while adaptive wrote about 28% fewer checkpoint bytes than always-save and had worse p95. Native caching was fastest in both scenarios. Server RSS was sampled, but the native and controlled policies have different cache allocations and this small cloud CPU pilot cannot establish a general memory saving. No GPU measurements, physical SSD wear claim, or statistically reliable compiler speedup.
+
+17 local tests pass. The full raw live trace and machine manifest are permanently archived in the repository. See results/live-cpu/README.md for details.
+
+Remaining research: consumer-machine runs, larger models, equal-budget native comparison, independent reproduction, held-out workload calibration and more paired compiler trials.

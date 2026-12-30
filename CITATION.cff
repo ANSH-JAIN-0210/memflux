@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Cite the version and experiment manifest when using this research prototype."
 title: "MemFlux: Local LLM Session Checkpoint Scheduling"
-version: 0.2.0
+version: 0.3.0
 authors:
   - family-names: Jain
     given-names: Ansh

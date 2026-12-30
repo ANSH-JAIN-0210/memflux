@@ -1,0 +1,210 @@
+{
+  "verification": [
+    {
+      "repeat": 0,
+      "checkpoint_bytes": 755352,
+      "same_prompt_match": true,
+      "extended_prompt_match": true
+    },
+    {
+      "repeat": 1,
+      "checkpoint_bytes": 755352,
+      "same_prompt_match": true,
+      "extended_prompt_match": true
+    }
+  ],
+  "policies": [
+    {
+      "scenario": "build",
+      "policy": "native",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 2.602221999996601,
+      "p95_resume_ms": 3.4938280000034183,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 68092
+    },
+    {
+      "scenario": "build",
+      "policy": "replay",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 11.993749999999999,
+      "p95_resume_ms": 17.0702,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 64796
+    },
+    {
+      "scenario": "build",
+      "policy": "always",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 6.2825,
+      "p95_resume_ms": 6.6327,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64776
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 6.46005,
+      "p95_resume_ms": 14.496,
+      "writes_bytes": 14802208,
+      "restores": 17,
+      "max_sampled_rss_kib": 64720
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive-no-pressure",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 6.3473,
+      "p95_resume_ms": 7.1758,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64784
+    },
+    {
+      "scenario": "idle",
+      "policy": "native",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 2.1792635000039695,
+      "p95_resume_ms": 2.4122809999909123,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 67628
+    },
+    {
+      "scenario": "idle",
+      "policy": "replay",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 9.2303,
+      "p95_resume_ms": 14.8109,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 64812
+    },
+    {
+      "scenario": "idle",
+      "policy": "always",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 5.2258,
+      "p95_resume_ms": 5.8365,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64732
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 5.4094999999999995,
+      "p95_resume_ms": 9.4411,
+      "writes_bytes": 10297808,
+      "restores": 12,
+      "max_sampled_rss_kib": 64804
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive-no-pressure",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 5.24095,
+      "p95_resume_ms": 5.7473,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64760
+    }
+  ],
+  "builds": [
+    {
+      "repeat": 0,
+      "policy": "solo",
+      "elapsed_ms": 5086.633880000001,
+      "returncode": 0
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive",
+      "elapsed_ms": 4115.865935999998,
+      "returncode": 0
+    },
+    {
+      "repeat": 0,
+      "policy": "replay",
+      "elapsed_ms": 4121.582685999996,
+      "returncode": 0
+    },
+    {
+      "repeat": 0,
+      "policy": "always",
+      "elapsed_ms": 4062.2107000000015,
+      "returncode": 0
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive-no-pressure",
+      "elapsed_ms": 4089.558745000005,
+      "returncode": 0
+    },
+    {
+      "repeat": 0,
+      "policy": "native",
+      "elapsed_ms": 4091.7969210000037,
+      "returncode": 0
+    },
+    {
+      "repeat": 1,
+      "policy": "solo",
+      "elapsed_ms": 4031.292192999999,
+      "returncode": 0
+    },
+    {
+      "repeat": 1,
+      "policy": "replay",
+      "elapsed_ms": 4135.347812999996,
+      "returncode": 0
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive-no-pressure",
+      "elapsed_ms": 4050.709884,
+      "returncode": 0
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive",
+      "elapsed_ms": 4124.343502999992,
+      "returncode": 0
+    },
+    {
+      "repeat": 1,
+      "policy": "always",
+      "elapsed_ms": 4115.014434000002,
+      "returncode": 0
+    },
+    {
+      "repeat": 1,
+      "policy": "native",
+      "elapsed_ms": 4096.414622999987,
+      "returncode": 0
+    }
+  ],
+  "requests": 360,
+  "qualifications": [
+    "Tiny pretrained model, CPU cloud runner; not a consumer GPU benchmark.",
+    "RSS includes model, allocator and KV buffers. GPU not measured.",
+    "Native means automatic llama-server slot/cache selection, not explicit controller slots.",
+    "Writes are checkpoint host file sizes, not NAND writes; native zero is uninstrumented checkpoint writes.",
+    "Compiler wall time may include overlapping work only during request execution."
+  ]
+}

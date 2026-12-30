@@ -1,6 +1,6 @@
 # Live backend integration
 
-The current environment has no llama-server or GGUF. The following is a provisional integration procedure, not an executed experiment.
+The local development environment has no llama-server or GGUF. The automated GitHub CPU experiment succeeded using b13368 and a pinned model; see results/live-cpu. The following manual integration procedure is for independent reproduction.
 
 1. Build llama.cpp from a chosen commit and record its SHA, compiler flags and version. Read the server flags for that revision at https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md.
 2. Download a licensed small instruction GGUF through its official model publisher. Record the URL and SHA256. Choose sufficient context for each slot; the public trace includes prompts up to about 13k characters.
