@@ -44,3 +44,5 @@ Run with empty dedicated output and sufficient disk space. The model is read-onl
 - Warm filesystem restores may be served from the OS page cache; no physical-NAND-write or physical-RAM-replacement claim.
 - This CPU workflow does not use a GPU. A consumer machine with documented hardware and a GPU-enabled inference benchmark remain separate necessary validation.
 - Extend to a third trace with append-heavy conversations, more repetitions and different context sizes before any general scheduling claim.
+
+To enforce exact deterministic cold-replay equivalence for a deployment acceptance test, add `--require-cold-equivalence` to the analysis command. The report will still be written, but the process exits nonzero if any observed output differs or an explicit verification fails. Do not configure an exact-output application to reuse a checkpoint for a model which fails its acceptance gate.

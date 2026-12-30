@@ -112,6 +112,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory",type=Path)
     p.add_argument("--out",type=Path)
+    p.add_argument("--require-cold-equivalence",action="store_true",help="fail after writing analysis if any output differs")
     args=p.parse_args()
     result=validate(args.directory)
     rendered=json.dumps(result,indent=2)+"\n"
@@ -119,6 +120,8 @@ def main():
         args.out.write_text(rendered)
     else:
         print(rendered,end="")
+    if args.require_cold_equivalence and (not result["restoration_verified"] or result["output_consistency"]["mismatch_count"]):
+        raise SystemExit("Strict cold-replay equivalence gate failed")
 
 
 if __name__=="__main__":

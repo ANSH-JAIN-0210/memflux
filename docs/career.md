@@ -56,3 +56,9 @@ Repository is initialized locally. Public publication and profile edits are pend
 - Published raw experiment events, machine/model manifest, reproducible GitHub Actions workflow, and a technical case study; 17 local tests passed.
 
 Repository: https://github.com/ANSH-JAIN-0210/memflux. Use these scoped claims, without implying large-model or VRAM savings.
+
+## v0.4 portfolio research milestone
+
+- Extended the experiment to Qwen2.5-0.5B and 1.5B with a deterministic mixed trace, sustained concurrent compiler load, and 1,152 additional live CPU requests (2,376 total across pretrained-model experiments).
+- Built a raw-artifact validator, paired-repeat analysis, and explicit cold-replay output-equivalence gate; documented failed correctness checks instead of suppressing them.
+- Published the full Qwen comparison, including the 1.5B failure and absence of adaptive write savings on the held-out trace. Keep the earlier SmolLM2 result for résumé speedup claims; do not present Qwen latencies as an unqualified validated speedup.

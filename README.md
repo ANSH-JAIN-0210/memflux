@@ -1,6 +1,6 @@
 # MemFlux
 
-**Research prototype v0.3.0** — local AI session checkpoint scheduling under resource contention.
+**Research prototype v0.4.0** — local AI session checkpoint scheduling under resource contention.
 
 Inspired by MiniMax MFlashKV, this project investigates a narrower question: when should an idle local inference session be saved to a file, and when should it be replayed? Our scheduler uses historical reuse, observed costs and I/O-pressure signals. It works at whole-session granularity.
 
