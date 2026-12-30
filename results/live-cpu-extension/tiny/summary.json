@@ -1,0 +1,284 @@
+{
+  "verification": [
+    {
+      "repeat": 0,
+      "checkpoint_bytes": 755352,
+      "same_prompt_match": true,
+      "extended_prompt_match": true
+    },
+    {
+      "repeat": 1,
+      "checkpoint_bytes": 755352,
+      "same_prompt_match": true,
+      "extended_prompt_match": true
+    }
+  ],
+  "policies": [
+    {
+      "scenario": "build",
+      "policy": "native",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 2.746285499995338,
+      "p95_resume_ms": 3.8855920000173683,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 67512
+    },
+    {
+      "scenario": "build",
+      "policy": "native-no-ram",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 15.885008500021058,
+      "p95_resume_ms": 20.959655000012845,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 64668
+    },
+    {
+      "scenario": "build",
+      "policy": "replay",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 16.033,
+      "p95_resume_ms": 20.9761,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 64740
+    },
+    {
+      "scenario": "build",
+      "policy": "always",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 6.694649999999999,
+      "p95_resume_ms": 7.1825,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64704
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 6.6563,
+      "p95_resume_ms": 7.7844,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64680
+    },
+    {
+      "scenario": "build",
+      "policy": "adaptive-no-pressure",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 6.7459,
+      "p95_resume_ms": 7.2227,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64712
+    },
+    {
+      "scenario": "idle",
+      "policy": "native",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 1.8148835000317831,
+      "p95_resume_ms": 2.190398999999843,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 67552
+    },
+    {
+      "scenario": "idle",
+      "policy": "native-no-ram",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 11.260094499988327,
+      "p95_resume_ms": 11.980012999998735,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 64684
+    },
+    {
+      "scenario": "idle",
+      "policy": "replay",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 11.9672,
+      "p95_resume_ms": 17.1299,
+      "writes_bytes": 0,
+      "restores": 0,
+      "max_sampled_rss_kib": 64728
+    },
+    {
+      "scenario": "idle",
+      "policy": "always",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 5.2492,
+      "p95_resume_ms": 7.326,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64744
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 5.2805,
+      "p95_resume_ms": 5.6262,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64748
+    },
+    {
+      "scenario": "idle",
+      "policy": "adaptive-no-pressure",
+      "requests": 36,
+      "resumed": 28,
+      "p50_resume_ms": 5.22485,
+      "p95_resume_ms": 5.553,
+      "writes_bytes": 20595616,
+      "restores": 24,
+      "max_sampled_rss_kib": 64768
+    }
+  ],
+  "builds": [
+    {
+      "repeat": 0,
+      "policy": "solo",
+      "elapsed_ms": 5152.1738130000185,
+      "returncode": 0,
+      "start_s": 217.216908072,
+      "end_s": 222.369081885
+    },
+    {
+      "repeat": 0,
+      "policy": "always",
+      "inference_overlap_ms": 548.4021519999942,
+      "elapsed_ms": 5251.635033000013,
+      "returncode": 0,
+      "start_s": 222.531328563,
+      "end_s": 227.782963596
+    },
+    {
+      "repeat": 0,
+      "policy": "native-no-ram",
+      "inference_overlap_ms": 672.6272729999891,
+      "elapsed_ms": 5220.607344000001,
+      "returncode": 0,
+      "start_s": 227.956069887,
+      "end_s": 233.176677231
+    },
+    {
+      "repeat": 0,
+      "policy": "replay",
+      "inference_overlap_ms": 563.4885309999902,
+      "elapsed_ms": 5273.2918910000135,
+      "returncode": 0,
+      "start_s": 233.349283628,
+      "end_s": 238.622575519
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive",
+      "inference_overlap_ms": 503.32700900000305,
+      "elapsed_ms": 5229.527910000002,
+      "returncode": 0,
+      "start_s": 238.795246555,
+      "end_s": 244.024774465
+    },
+    {
+      "repeat": 0,
+      "policy": "native",
+      "inference_overlap_ms": 497.6393639999799,
+      "elapsed_ms": 5180.546200000009,
+      "returncode": 0,
+      "start_s": 244.197512537,
+      "end_s": 249.378058737
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive-no-pressure",
+      "inference_overlap_ms": 505.07240200002457,
+      "elapsed_ms": 5231.226192999998,
+      "returncode": 0,
+      "start_s": 249.550822124,
+      "end_s": 254.782048317
+    },
+    {
+      "repeat": 1,
+      "policy": "solo",
+      "elapsed_ms": 5071.814194000012,
+      "returncode": 0,
+      "start_s": 258.220931006,
+      "end_s": 263.2927452
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive-no-pressure",
+      "inference_overlap_ms": 493.73604199996635,
+      "elapsed_ms": 5237.7385480000385,
+      "returncode": 0,
+      "start_s": 263.45511981,
+      "end_s": 268.692858358
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive",
+      "inference_overlap_ms": 503.01144600001635,
+      "elapsed_ms": 5251.729983000018,
+      "returncode": 0,
+      "start_s": 268.867399342,
+      "end_s": 274.119129325
+    },
+    {
+      "repeat": 1,
+      "policy": "always",
+      "inference_overlap_ms": 489.0178710000441,
+      "elapsed_ms": 5221.245092000004,
+      "returncode": 0,
+      "start_s": 274.293615648,
+      "end_s": 279.51486074
+    },
+    {
+      "repeat": 1,
+      "policy": "native-no-ram",
+      "inference_overlap_ms": 596.0473430000093,
+      "elapsed_ms": 5280.170417000022,
+      "returncode": 0,
+      "start_s": 279.689371167,
+      "end_s": 284.969541584
+    },
+    {
+      "repeat": 1,
+      "policy": "replay",
+      "inference_overlap_ms": 634.4832589999783,
+      "elapsed_ms": 5293.022807999989,
+      "returncode": 0,
+      "start_s": 285.144215202,
+      "end_s": 290.43723801
+    },
+    {
+      "repeat": 1,
+      "policy": "native",
+      "inference_overlap_ms": 443.8399460000255,
+      "elapsed_ms": 5219.762709000008,
+      "returncode": 0,
+      "start_s": 290.612129895,
+      "end_s": 295.831892604
+    }
+  ],
+  "requests": 432,
+  "qualifications": [
+    "Tiny pretrained model, CPU cloud runner; not a consumer GPU benchmark.",
+    "RSS includes model, allocator and KV buffers. GPU not measured.",
+    "Native means automatic llama-server slot/cache selection. Native-no-ram disables optional RAM cache with the same flag as controller variants; this matches configuration, not empirically equal peak RSS.",
+    "Writes are checkpoint host file sizes, not NAND writes; native zero is uninstrumented checkpoint writes.",
+    "Compiler wall time may include overlapping work only during request execution."
+  ]
+}

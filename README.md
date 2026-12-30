@@ -29,6 +29,8 @@ See [docs/live.md](docs/live.md). A dedicated local llama-server and GGUF model 
 
 ## Evidence
 
+**Replication:** [two-model CPU extension](results/live-cpu-extension/README.md) adds 864 live requests and a cache-matched native control. SmolLM2 135M always-checkpoint p95 was 31.29 ms versus 778.87 ms replay (96.0% lower) under concurrent build; native RAM caching was still fastest at 16.24 ms. Adaptive wrote the same logical bytes as always-save on this expanded trace. Total live requests across both experiments: 1,224. No GPU or physical RAM replacement claim.
+
 - [Synthetic report](results/pilot/report.html)
 - [Raw events](results/pilot/events.jsonl), [CSV](results/pilot/summary.csv), [manifest](results/pilot/manifest.json)
 - [Storage probe](results/storage-probe.json)

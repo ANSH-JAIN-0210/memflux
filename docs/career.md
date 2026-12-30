@@ -45,3 +45,14 @@ Record the real application when ready; avoid footage implying that GPU memory o
 
 ## GitHub / upstream
 Repository is initialized locally. Public publication and profile edits are pending. When a dedicated repo is created, upload the tagged source and verify CI. For an upstream proposal, first reproduce a real compatibility issue and ask the maintainer whether the test is useful. No PR is claimed.
+
+## v0.3 verified résumé entry
+
+**MemFlux — Independent AI systems research | Python, Linux, llama.cpp**
+
+- Built a session checkpoint controller with integrity validation, replay fallback, resource budgets, and six benchmark configurations (including native-cache controls).
+- Validated real KV restoration using a pinned pretrained TinyStories GGUF and llama.cpp; measured 360 actual inference requests across idle and compiler workloads.
+- Observed 61% lower p95 resume latency versus replay with always-save in the small CPU pilot; adaptive admission reduced logical checkpoint bytes by 28% relative to always-save while increasing tail latency. Native was fastest.
+- Published raw experiment events, machine/model manifest, reproducible GitHub Actions workflow, and a technical case study; 17 local tests passed.
+
+Repository: https://github.com/ANSH-JAIN-0210/memflux. Use these scoped claims, without implying large-model or VRAM savings.

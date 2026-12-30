@@ -1,0 +1,1210 @@
+{
+  "model_sha256": "e3131339bf4e8065265593d4fd8f7bb7ff2d3abff1edb5618aa1197b89cad9f5",
+  "model_source": "https://huggingface.co/ggml-org/SmolLM2-135M-GGUF/resolve/main/SmolLM2-135M-Q4_K_M.gguf",
+  "server_sha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006",
+  "server_release": "b13368",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "cpu_count": 4,
+  "threads": 2,
+  "cpu_only": true,
+  "repeats": 2,
+  "cycles": 3,
+  "context_total": 2048,
+  "slots": 2,
+  "prompt_repetitions": 12,
+  "measurement": "actual pretrained inference; cloud CPU; warm filesystem; RSS sampled after requests",
+  "run_resources": [
+    {
+      "repeat": 0,
+      "policy": "always",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205284,
+        "VmRSS_kib": 205284,
+        "Rss_kib": 205284,
+        "Pss_kib": 199844,
+        "Private_Dirty_kib": 184708
+      },
+      "final_memory": {
+        "VmHWM_kib": 214884,
+        "VmRSS_kib": 214884,
+        "Rss_kib": 214884,
+        "Pss_kib": 209444,
+        "Private_Dirty_kib": 194052
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 80052862,
+        "wchar": 85319151,
+        "read_bytes": 0,
+        "write_bytes": 85360640
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "55573",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "native-no-ram",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205284,
+        "VmRSS_kib": 205284,
+        "Rss_kib": 205284,
+        "Pss_kib": 199844,
+        "Private_Dirty_kib": 184708
+      },
+      "final_memory": {
+        "VmHWM_kib": 214924,
+        "VmRSS_kib": 214924,
+        "Rss_kib": 214924,
+        "Pss_kib": 209481,
+        "Private_Dirty_kib": 194092
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 17610,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "41289",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "replay",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205256,
+        "VmRSS_kib": 205256,
+        "Rss_kib": 205256,
+        "Pss_kib": 199797,
+        "Private_Dirty_kib": 184704
+      },
+      "final_memory": {
+        "VmHWM_kib": 214924,
+        "VmRSS_kib": 214924,
+        "Rss_kib": 214924,
+        "Pss_kib": 209457,
+        "Private_Dirty_kib": 194116
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 16980,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "46889",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205324,
+        "VmRSS_kib": 205324,
+        "Rss_kib": 205324,
+        "Pss_kib": 199882,
+        "Private_Dirty_kib": 184708
+      },
+      "final_memory": {
+        "VmHWM_kib": 214996,
+        "VmRSS_kib": 214996,
+        "Rss_kib": 214996,
+        "Pss_kib": 209565,
+        "Private_Dirty_kib": 97212
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "47313",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "native",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205284,
+        "VmRSS_kib": 205284,
+        "Rss_kib": 205284,
+        "Pss_kib": 199844,
+        "Private_Dirty_kib": 87796
+      },
+      "final_memory": {
+        "VmHWM_kib": 237336,
+        "VmRSS_kib": 231424,
+        "Rss_kib": 231424,
+        "Pss_kib": 225984,
+        "Private_Dirty_kib": 113680
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 680,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 20173,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "54669",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive-no-pressure",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205260,
+        "VmRSS_kib": 205260,
+        "Rss_kib": 205260,
+        "Pss_kib": 199809,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214932,
+        "VmRSS_kib": 214932,
+        "Rss_kib": 214932,
+        "Pss_kib": 209481,
+        "Private_Dirty_kib": 97208
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "38635",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "always",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205340,
+        "VmRSS_kib": 205340,
+        "Rss_kib": 205340,
+        "Pss_kib": 199894,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 215004,
+        "VmRSS_kib": 215004,
+        "Rss_kib": 215004,
+        "Pss_kib": 209558,
+        "Private_Dirty_kib": 97200
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "56927",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "native-no-ram",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205368,
+        "VmRSS_kib": 205368,
+        "Rss_kib": 205368,
+        "Pss_kib": 199913,
+        "Private_Dirty_kib": 87796
+      },
+      "final_memory": {
+        "VmHWM_kib": 215008,
+        "VmRSS_kib": 215008,
+        "Rss_kib": 215008,
+        "Pss_kib": 209553,
+        "Private_Dirty_kib": 97180
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 17610,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32961",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "replay",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205268,
+        "VmRSS_kib": 205268,
+        "Rss_kib": 205268,
+        "Pss_kib": 199832,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214940,
+        "VmRSS_kib": 214940,
+        "Rss_kib": 214940,
+        "Pss_kib": 209504,
+        "Private_Dirty_kib": 97208
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 16980,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "56339",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205288,
+        "VmRSS_kib": 205288,
+        "Rss_kib": 205288,
+        "Pss_kib": 199840,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214952,
+        "VmRSS_kib": 214952,
+        "Rss_kib": 214952,
+        "Pss_kib": 209504,
+        "Private_Dirty_kib": 97200
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "59453",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "native",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205292,
+        "VmRSS_kib": 205292,
+        "Rss_kib": 205292,
+        "Pss_kib": 199840,
+        "Private_Dirty_kib": 87800
+      },
+      "final_memory": {
+        "VmHWM_kib": 237280,
+        "VmRSS_kib": 231432,
+        "Rss_kib": 231432,
+        "Pss_kib": 225980,
+        "Private_Dirty_kib": 113684
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 680,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 20173,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "44925",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path"
+      ]
+    },
+    {
+      "repeat": 0,
+      "policy": "adaptive-no-pressure",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205324,
+        "VmRSS_kib": 205324,
+        "Rss_kib": 205324,
+        "Pss_kib": 199893,
+        "Private_Dirty_kib": 87796
+      },
+      "final_memory": {
+        "VmHWM_kib": 214988,
+        "VmRSS_kib": 214988,
+        "Rss_kib": 214988,
+        "Pss_kib": 209557,
+        "Private_Dirty_kib": 97204
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "50959",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive-no-pressure",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205228,
+        "VmRSS_kib": 205228,
+        "Rss_kib": 205228,
+        "Pss_kib": 199779,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214892,
+        "VmRSS_kib": 214892,
+        "Rss_kib": 214892,
+        "Pss_kib": 209443,
+        "Private_Dirty_kib": 97200
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "49393",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205248,
+        "VmRSS_kib": 205248,
+        "Rss_kib": 205248,
+        "Pss_kib": 199825,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214912,
+        "VmRSS_kib": 214912,
+        "Rss_kib": 214912,
+        "Pss_kib": 209489,
+        "Private_Dirty_kib": 97200
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "49179",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "always",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205256,
+        "VmRSS_kib": 205256,
+        "Rss_kib": 205256,
+        "Pss_kib": 199801,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214872,
+        "VmRSS_kib": 214872,
+        "Rss_kib": 214872,
+        "Pss_kib": 209417,
+        "Private_Dirty_kib": 97152
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 80052862,
+        "wchar": 85319151,
+        "read_bytes": 0,
+        "write_bytes": 85360640
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "56605",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "native-no-ram",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205212,
+        "VmRSS_kib": 205212,
+        "Rss_kib": 205212,
+        "Pss_kib": 199768,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214852,
+        "VmRSS_kib": 214852,
+        "Rss_kib": 214852,
+        "Pss_kib": 209408,
+        "Private_Dirty_kib": 97176
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 17610,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "44863",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "replay",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205208,
+        "VmRSS_kib": 205208,
+        "Rss_kib": 205208,
+        "Pss_kib": 199772,
+        "Private_Dirty_kib": 87796
+      },
+      "final_memory": {
+        "VmHWM_kib": 214880,
+        "VmRSS_kib": 214880,
+        "Rss_kib": 214880,
+        "Pss_kib": 209444,
+        "Private_Dirty_kib": 97212
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 16980,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "32949",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "native",
+      "scenario": "idle",
+      "initial_memory": {
+        "VmHWM_kib": 205248,
+        "VmRSS_kib": 205248,
+        "Rss_kib": 205248,
+        "Pss_kib": 199802,
+        "Private_Dirty_kib": 87800
+      },
+      "final_memory": {
+        "VmHWM_kib": 237292,
+        "VmRSS_kib": 231388,
+        "Rss_kib": 231388,
+        "Pss_kib": 225942,
+        "Private_Dirty_kib": 113684
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 680,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 20173,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "49899",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive-no-pressure",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205280,
+        "VmRSS_kib": 205280,
+        "Rss_kib": 205280,
+        "Pss_kib": 199840,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 214948,
+        "VmRSS_kib": 214948,
+        "Rss_kib": 214948,
+        "Pss_kib": 209508,
+        "Private_Dirty_kib": 97204
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52781",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205328,
+        "VmRSS_kib": 205328,
+        "Rss_kib": 205328,
+        "Pss_kib": 199879,
+        "Private_Dirty_kib": 87796
+      },
+      "final_memory": {
+        "VmHWM_kib": 214996,
+        "VmRSS_kib": 214996,
+        "Rss_kib": 214996,
+        "Pss_kib": 209547,
+        "Private_Dirty_kib": 97208
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "41037",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "always",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205348,
+        "VmRSS_kib": 205348,
+        "Rss_kib": 205348,
+        "Pss_kib": 199893,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 215012,
+        "VmRSS_kib": 215012,
+        "Rss_kib": 215012,
+        "Pss_kib": 209557,
+        "Private_Dirty_kib": 97200
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 74698214,
+        "wchar": 79965644,
+        "read_bytes": 0,
+        "write_bytes": 80003072
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "48907",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "native-no-ram",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205248,
+        "VmRSS_kib": 205248,
+        "Rss_kib": 205248,
+        "Pss_kib": 199799,
+        "Private_Dirty_kib": 87796
+      },
+      "final_memory": {
+        "VmHWM_kib": 214888,
+        "VmRSS_kib": 214888,
+        "Rss_kib": 214888,
+        "Pss_kib": 209439,
+        "Private_Dirty_kib": 97180
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 17610,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "48513",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "replay",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205336,
+        "VmRSS_kib": 205336,
+        "Rss_kib": 205336,
+        "Pss_kib": 199881,
+        "Private_Dirty_kib": 87792
+      },
+      "final_memory": {
+        "VmHWM_kib": 215008,
+        "VmRSS_kib": 215008,
+        "Rss_kib": 215008,
+        "Pss_kib": 209553,
+        "Private_Dirty_kib": 97208
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 765,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 16980,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "58373",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path",
+        "--cache-ram",
+        "0"
+      ]
+    },
+    {
+      "repeat": 1,
+      "policy": "native",
+      "scenario": "build",
+      "initial_memory": {
+        "VmHWM_kib": 205348,
+        "VmRSS_kib": 205348,
+        "Rss_kib": 205348,
+        "Pss_kib": 199893,
+        "Private_Dirty_kib": 87796
+      },
+      "final_memory": {
+        "VmHWM_kib": 237496,
+        "VmRSS_kib": 231488,
+        "Rss_kib": 231488,
+        "Pss_kib": 226033,
+        "Private_Dirty_kib": 113680
+      },
+      "initial_io": {
+        "rchar": 5390818,
+        "wchar": 680,
+        "read_bytes": 0,
+        "write_bytes": 4096
+      },
+      "final_io": {
+        "rchar": 5390822,
+        "wchar": 20173,
+        "read_bytes": 0,
+        "write_bytes": 20480
+      },
+      "command_flags": [
+        "-m",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "53909",
+        "-np",
+        "2",
+        "-c",
+        "2048",
+        "-t",
+        "2",
+        "-ngl",
+        "0",
+        "--slots",
+        "--slot-save-path"
+      ]
+    }
+  ]
+}
