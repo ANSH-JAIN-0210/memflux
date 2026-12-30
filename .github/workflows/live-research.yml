@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/memflux-engine"
-          curl -fsSL --retry 2 https://api.github.com/repos/ggml-org/llama.cpp/releases/latest > "$RUNNER_TEMP/release.json"
+          curl -fsSL --retry 2 https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13368 > "$RUNNER_TEMP/release.json"
           python - "$RUNNER_TEMP" <<'PY'
           import json,sys
           from pathlib import Path
